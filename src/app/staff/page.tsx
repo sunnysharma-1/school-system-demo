@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { ArrowUpRight, BriefcaseBusiness, ClipboardCheck, Plus, ShieldCheck, Users, WalletCards } from "lucide-react";
 import { staffGroups, staffModules } from "@/lib/staff-data";
 
 const stats = [
-  ["Active Staff", "39", "Across 8 departments"],
-  ["Attendance Today", "93%", "4 late marks"],
-  ["Payroll Status", "88%", "May cycle"],
-  ["Open Requests", "17", "Operations queue"],
+  ["Active Staff", "39", "Across 8 departments", Users, "bg-slate-950 text-white"],
+  ["Attendance Today", "93%", "4 late marks", ClipboardCheck, "bg-teal-100 text-teal-800"],
+  ["Payroll Status", "88%", "May cycle", WalletCards, "bg-amber-100 text-amber-800"],
+  ["Open Requests", "17", "Operations queue", ShieldCheck, "bg-indigo-100 text-indigo-800"],
 ];
 
 const groupDetails: Record<string, { description: string; tone: string; summary: string[] }> = {
@@ -48,34 +49,41 @@ export const metadata = {
 export default function StaffPage() {
   return (
     <main className="min-h-screen text-slate-800">
-      <header className="border-b border-slate-200 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-6 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <Link href="/" className="text-sm font-semibold text-blue-700 hover:text-blue-800">Back to Dashboard</Link>
-            <h1 className="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl">Staff Management System</h1>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-              Frontend workspace for non-teaching staff records, attendance,
-              shift duty, HR, payroll, operations, performance, and reports.
-            </p>
+      <div className="mx-auto max-w-[1600px] px-4 py-8 sm:px-6 lg:px-8">
+        <section className="grid gap-4 xl:grid-cols-[1.3fr_0.7fr]">
+          <div className="rounded-lg border border-white/80 bg-slate-950 p-6 text-white shadow-sm lg:p-8">
+            <Link href="/" className="text-sm font-semibold text-teal-200 hover:text-white">Back to Dashboard</Link>
+            <div className="mt-10 flex min-h-[220px] flex-col justify-end">
+              <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-white/10 text-teal-200">
+                <BriefcaseBusiness size={24} />
+              </span>
+              <h1 className="max-w-4xl text-4xl font-bold text-white sm:text-5xl">Staff Management</h1>
+              <p className="mt-4 max-w-3xl text-sm leading-6 text-slate-300">
+                Non-teaching staff records, attendance, shift duty, HR, payroll, operations, performance, and reports.
+              </p>
+              <div className="mt-6">
+                <Link href="/staff/staff-registration" className="flex h-10 w-fit items-center gap-2 rounded-lg bg-teal-400 px-4 text-sm font-bold text-slate-950 shadow-sm hover:bg-teal-300">
+                  <Plus size={16} />
+                  Add Staff
+                </Link>
+              </div>
+            </div>
           </div>
-          <Link href="/staff/staff-registration" className="flex h-10 items-center rounded-lg bg-blue-600 px-4 text-sm font-bold text-white shadow-sm hover:bg-blue-700">
-            Add Staff
-          </Link>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-7xl px-5 py-6 sm:px-8">
-        <section className="grid gap-4 md:grid-cols-4">
-          {stats.map(([label, value, note]) => (
-            <article key={label} className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm font-semibold text-slate-500">{label}</p>
-              <p className="mt-3 text-3xl font-bold text-slate-900">{value}</p>
-              <p className="mt-1 text-sm text-blue-700">{note}</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+          {stats.map(([label, value, note, Icon, tone]) => (
+            <article key={label as string} className="rounded-lg border border-white/80 bg-white p-5 shadow-sm">
+              <div className={`mb-5 flex h-10 w-10 items-center justify-center rounded-lg ${tone as string}`}>
+                <Icon size={18} />
+              </div>
+              <p className="text-sm font-semibold text-slate-500">{label as string}</p>
+              <p className="mt-3 text-3xl font-bold text-slate-950">{value as string}</p>
+              <p className="mt-1 text-sm font-semibold text-slate-600">{note as string}</p>
             </article>
           ))}
+          </div>
         </section>
 
-        <div className="mt-6 space-y-6">
+        <div className="mt-4 space-y-6">
           {staffGroups.map((group) => {
             const modules = staffModules.filter((module) => module.group === group);
             const details = groupDetails[group] ?? groupDetails["Admin Controls"];
@@ -100,7 +108,7 @@ function StaffModuleGroupCard({
   const totalRecords = modules.reduce((sum, module) => sum + module.records.length, 0);
 
   return (
-    <details open className={`group rounded-lg border bg-white shadow-sm ${tone.border}`}>
+    <details open className={`group rounded-lg border bg-white/95 shadow-sm ${tone.border}`}>
       <summary className="cursor-pointer list-none p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex gap-4">
@@ -118,8 +126,8 @@ function StaffModuleGroupCard({
               <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">{details.description}</p>
             </div>
           </div>
-          <span className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold uppercase text-slate-600 transition group-open:bg-slate-50">
-            Open / Close
+          <span className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold uppercase text-slate-600 transition group-open:bg-slate-50">
+            Toggle <ArrowUpRight size={13} />
           </span>
         </div>
         <div className="mt-5 flex flex-wrap gap-2">
@@ -132,12 +140,14 @@ function StaffModuleGroupCard({
       </summary>
 
       <div className="border-t border-slate-100 px-5 pb-5">
-        <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-5 grid auto-rows-[minmax(140px,auto)] gap-3 md:grid-cols-2 xl:grid-cols-3">
           {modules.map((module, index) => (
             <Link
               key={module.slug}
               href={`/staff/${module.slug}`}
-              className="group/module flex min-h-36 flex-col justify-between rounded-lg border border-slate-200 bg-slate-50 p-4 transition hover:-translate-y-0.5 hover:border-blue-200 hover:bg-white hover:shadow-md"
+              className={`group/module flex min-h-36 flex-col justify-between rounded-lg border border-slate-200 bg-slate-50 p-4 transition hover:-translate-y-0.5 hover:border-teal-200 hover:bg-white hover:shadow-md ${
+                index === 0 ? "md:col-span-2 xl:col-span-1" : ""
+              }`}
             >
               <div>
                 <div className="flex items-start justify-between gap-3">

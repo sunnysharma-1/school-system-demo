@@ -1,0 +1,87 @@
+⨯ ReferenceError: Activity is not defined
+    at TeachersPage (src\app\teachers\page.tsx:217:20)
+  215 |               <div className="relative">
+  216 |                 <h2 className="text-lg font-bold text-white flex items-center gap-2">
+> 217 |                   <Activity className="h-5 w-5 opacity-80" />
+      |                    ^
+  218 |                   Workflow Guide
+  219 |                 </h2>
+  220 |                 <ol className="mt-6 space-y-4 relative"> {
+  digest: '2059060394'
+}
+⨯ ReferenceError: Activity is not defined
+    at TeachersPage (src\app\teachers\page.tsx:217:20)
+  215 |               <div className="relative">
+  216 |                 <h2 className="text-lg font-bold text-white flex items-center gap-2">
+> 217 |                   <Activity className="h-5 w-5 opacity-80" />
+      |                    ^
+  218 |                   Workflow Guide
+  219 |                 </h2>
+  220 |                 <ol className="mt-6 space-y-4 relative"> {
+  digest: '2059060394'
+}
+⨯ ReferenceError: Activity is not defined
+    at TeachersPage (src\app\teachers\page.tsx:217:20)
+  215 |               <div className="relative">
+  216 |                 <h2 className="text-lg font-bold text-white flex items-center gap-2">
+> 217 |                   <Activity className="h-5 w-5 opacity-80" />
+      |                    ^
+  218 |                   Workflow Guide
+  219 |                 </h2>
+  220 |                 <ol className="mt-6 space-y-4 relative"> {
+  digest: '2059060394'
+}
+⨯ ReferenceError: Activity is not defined
+    at TeachersPage (src\app\teachers\page.tsx:217:20)
+  215 |               <div className="relative">
+  216 |                 <h2 className="text-lg font-bold text-white flex items-center gap-2">
+> 217 |                   <Activity className="h-5 w-5 opacity-80" />
+      |                    ^
+  218 |                   Workflow Guide
+  219 |                 </h2>
+  220 |                 <ol className="mt-6 space-y-4 relative"> {
+  digest: '2059060394'
+}
+⨯ ReferenceError: Activity is not defined
+    at TeachersPage (src\app\teachers\page.tsx:217:20)
+  215 |               <div className="relative">
+  216 |                 <h2 className="text-lg font-bold text-white flex items-center gap-2">
+> 217 |                   <Activity className="h-5 w-5 opacity-80" />
+      |                    ^
+  218 |                   Workflow Guide
+  219 |                 </h2>
+  220 |                 <ol className="mt-6 space-y-4 relative"> {
+  digest: '2059060394'
+}
+[browser] Uncaught ReferenceError: Activity is not defined
+    at TeachersPage (src\app\teachers\page.tsx:217:20)
+  215 |               <div className="relative">
+  216 |                 <h2 className="text-lg font-bold text-white flex items-center gap-2">
+> 217 |                   <Activity className="h-5 w-5 opacity-80" />
+      |                    ^
+  218 |                   Workflow Guide
+  219 |                 </h2>
+  220 |                 <ol className="mt-6 space-y-4 relative">
+⨯ ReferenceError: Activity is not defined
+    at TeachersPage (src\app\teachers\page.tsx:217:20)
+  215 |               <div className="relative">
+  216 |                 <h2 className="text-lg font-bold text-white flex items-center gap-2">
+> 217 |                   <Activity className="h-5 w-5 opacity-80" />
+      |                    ^
+  218 |                   Workflow Guide
+  219 |                 </h2>
+  220 |                 <ol className="mt-6 space-y-4 relative"> {
+  digest: '2059060394'
+}
+⨯ ReferenceError: Activity is not defined
+    at TeachersPage (src\app\teachers\page.tsx:217:20)
+  215 |               <div className="relative">
+  216 |                 <h2 className="text-lg font-bold text-white flex items-center gap-2">
+> 217 |                   <Activity className="h-5 w-5 opacity-80" />
+      |                    ^
+  218 |                   Workflow Guide
+  219 |                 </h2>
+  220 |                 <ol className="mt-6 space-y-4 relative"> {
+  digest: '2059060394'
+}
+⚠ Fast Refresh had to perform a full reload due to a runtime error.

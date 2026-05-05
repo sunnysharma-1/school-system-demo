@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #e0f2fe;
-  --foreground: #1e293b;
+  --background: #f5f7fb;
+  --foreground: #172033;
 }
 
 @theme inline {
@@ -14,8 +14,9 @@
 
 body {
   background:
-    radial-gradient(circle at top left, rgba(186, 230, 253, 0.85), transparent 34rem),
-    linear-gradient(135deg, #bae6fd 0%, #e0f2fe 48%, #f8fafc 100%);
+    radial-gradient(circle at 12% 0%, rgba(125, 211, 252, 0.34), transparent 32rem),
+    radial-gradient(circle at 86% 12%, rgba(196, 181, 253, 0.28), transparent 28rem),
+    linear-gradient(135deg, #f8fafc 0%, #eef4ff 48%, #f9fbf6 100%);
   background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
@@ -23,4 +24,9 @@ body {
 
 * {
   box-sizing: border-box;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }

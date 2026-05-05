@@ -1,4 +1,12 @@
 import Link from "next/link";
+import {
+  ArrowUpRight,
+  ClipboardCheck,
+  GraduationCap,
+  Plus,
+  Upload,
+  Users,
+} from "lucide-react";
 import { teacherAdminModules } from "@/lib/teacher-admin-data";
 import { teacherAcademicModules } from "@/lib/teacher-academic-data";
 import { teacherCoreModules } from "@/lib/teacher-core-data";
@@ -70,10 +78,10 @@ const moduleGroups = [
 ];
 
 const stats = [
-  ["Active Teachers", "84", "7 departments"],
-  ["Attendance Today", "96%", "3 leave requests"],
-  ["Payroll Status", "92%", "May cycle"],
-  ["Avg Performance", "4.6", "Latest review"],
+  ["Active Teachers", "84", "7 departments", Users, "bg-slate-950 text-white"],
+  ["Attendance Today", "96%", "3 leave requests", ClipboardCheck, "bg-teal-100 text-teal-800"],
+  ["Payroll Status", "92%", "May cycle", GraduationCap, "bg-amber-100 text-amber-800"],
+  ["Avg Performance", "4.6", "Latest review", ArrowUpRight, "bg-rose-100 text-rose-800"],
 ];
 
 const teachers = [
@@ -94,53 +102,55 @@ const workflows = [
 export default function TeachersPage() {
   return (
     <main className="min-h-screen text-slate-800">
-      <div className="border-b border-slate-200 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-6 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <Link
-              href="/"
-              className="text-sm font-semibold text-blue-700 hover:text-blue-800"
-            >
+      <div className="mx-auto max-w-[1600px] px-4 py-8 sm:px-6 lg:px-8">
+        <section className="grid gap-4 xl:grid-cols-[1.3fr_0.7fr]">
+          <div className="rounded-lg border border-white/80 bg-slate-950 p-6 text-white shadow-sm lg:p-8">
+            <Link href="/" className="text-sm font-semibold text-teal-200 hover:text-white">
               Back to Dashboard
             </Link>
-            <h1 className="mt-3 text-2xl font-bold tracking-normal text-slate-900 sm:text-3xl">
-              Teacher Management System
-            </h1>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-              Complete frontend workspace for teacher records, academic duties,
-              HR, payroll, performance, communication, reporting, and lifecycle
-              management.
-            </p>
+            <div className="mt-10 flex min-h-[220px] flex-col justify-end">
+              <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-white/10 text-teal-200">
+                <GraduationCap size={24} />
+              </span>
+              <h1 className="max-w-4xl text-4xl font-bold text-white sm:text-5xl">
+                Teacher Management
+              </h1>
+              <p className="mt-4 max-w-3xl text-sm leading-6 text-slate-300">
+                Records, academic duties, HR, payroll, performance, communication, and reporting in one command view.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <button className="flex h-10 items-center gap-2 rounded-lg bg-white px-4 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-slate-100">
+                  <Upload size={16} />
+                  Import
+                </button>
+                <Link
+                  href="/teachers/add"
+                  className="flex h-10 items-center gap-2 rounded-lg bg-teal-400 px-4 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-teal-300"
+                >
+                  <Plus size={16} />
+                  Add Teacher
+                </Link>
+              </div>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <button className="h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-200 hover:bg-blue-50">
-              Import Teachers
-            </button>
-            <Link
-              href="/teachers/add"
-              className="flex h-10 items-center rounded-lg bg-blue-600 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700"
-            >
-              Add Teacher
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      <div className="mx-auto max-w-7xl px-5 py-6 sm:px-8">
-        <section className="grid gap-4 md:grid-cols-4">
-          {stats.map(([label, value, note]) => (
+          <div className="grid gap-4 sm:grid-cols-2">
+            {stats.map(([label, value, note, Icon, tone]) => (
             <article
-              key={label}
-              className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm"
+              key={label as string}
+              className="rounded-lg border border-white/80 bg-white p-5 shadow-sm"
             >
-              <p className="text-sm font-semibold text-slate-500">{label}</p>
-              <p className="mt-3 text-3xl font-bold text-slate-900">{value}</p>
-              <p className="mt-1 text-sm text-blue-700">{note}</p>
+              <div className={`mb-5 flex h-10 w-10 items-center justify-center rounded-lg ${tone as string}`}>
+                <Icon size={18} />
+              </div>
+              <p className="text-sm font-semibold text-slate-500">{label as string}</p>
+              <p className="mt-3 text-3xl font-bold text-slate-950">{value as string}</p>
+              <p className="mt-1 text-sm font-semibold text-slate-600">{note as string}</p>
             </article>
           ))}
+          </div>
         </section>
 
-        <section className="mt-6 grid gap-6 xl:grid-cols-[1fr_360px]">
+        <section className="mt-4 grid gap-4 xl:grid-cols-[1fr_380px]">
           <div className="space-y-6">
             {moduleGroups.map((group) => (
               <TeacherModuleGroupCard key={group.title} group={group} />
@@ -148,8 +158,8 @@ export default function TeachersPage() {
           </div>
 
           <aside className="space-y-6">
-            <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="text-lg font-bold text-slate-900">Teacher Directory</h2>
+            <section className="rounded-lg border border-white/80 bg-white p-5 shadow-sm">
+              <h2 className="text-lg font-bold text-slate-950">Teacher Directory</h2>
               <div className="mt-4 overflow-hidden rounded-lg border border-slate-200">
                 <table className="w-full border-collapse text-left text-sm">
                   <thead className="bg-slate-50 text-xs uppercase text-slate-500">
@@ -180,15 +190,15 @@ export default function TeachersPage() {
               </div>
             </section>
 
-            <section className="rounded-lg border border-blue-200 bg-blue-600 p-5 text-white shadow-sm">
+            <section className="rounded-lg border border-white/80 bg-slate-950 p-5 text-white shadow-sm">
               <h2 className="text-lg font-bold">Workflow</h2>
               <ol className="mt-4 space-y-3">
                 {workflows.map((workflow, index) => (
                   <li key={workflow} className="flex gap-3 text-sm leading-6">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white text-xs font-bold text-blue-700">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-teal-300 text-xs font-bold text-slate-950">
                       {index + 1}
                     </span>
-                    <span className="text-blue-50">{workflow}</span>
+                    <span className="text-slate-300">{workflow}</span>
                   </li>
                 ))}
               </ol>
@@ -240,12 +250,14 @@ function TeacherModuleGroupCard({ group }: { group: (typeof moduleGroups)[number
       </summary>
 
       <div className="border-t border-slate-100 px-5 pb-5">
-        <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-5 grid auto-rows-[minmax(140px,auto)] gap-3 md:grid-cols-2 xl:grid-cols-3">
           {group.modules.map((module, index) => (
             <Link
               key={module.name}
               href={module.href}
-              className="group/module flex min-h-36 flex-col justify-between rounded-lg border border-slate-200 bg-slate-50 p-4 transition hover:-translate-y-0.5 hover:border-blue-200 hover:bg-white hover:shadow-md"
+              className={`group/module flex min-h-36 flex-col justify-between rounded-lg border border-slate-200 bg-slate-50 p-4 transition hover:-translate-y-0.5 hover:bg-white hover:shadow-md ${
+                index === 0 ? "md:col-span-2 xl:col-span-1" : ""
+              }`}
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
