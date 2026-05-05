@@ -1,0 +1,17 @@
+
+> demo@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.4 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.3:3000
+✓ Ready in 1021ms
+
+ GET /students 200 in 1148ms (next.js: 396ms, application-code: 752ms)
+ GET /students 200 in 523ms (next.js: 13ms, application-code: 511ms)
+ GET /students 200 in 20ms (next.js: 8ms, application-code: 12ms)
+ GET /students 200 in 126ms (next.js: 7ms, application-code: 118ms)
+ GET /staff 200 in 205ms (next.js: 46ms, application-code: 159ms)
+ GET /staff/dashboard 200 in 883ms (next.js: 824ms, generate-params: 763ms, application-code: 59ms)
+ GET /staff/dashboard/manage 200 in 2.1s (next.js: 2.1s, generate-params: 1109ms, application-code: 64ms)
+ GET /staff/dashboard 200 in 274ms (next.js: 47ms, generate-params: 32ms, application-code: 227ms)
