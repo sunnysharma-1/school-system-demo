@@ -10,8 +10,8 @@ const navItems = [
   { name: "Students", href: "/students" },
   { name: "Staff", href: "/staff" },
   { name: "Payroll", href: "/payroll" },
-  { name: "Performance", href: "#" },
-  { name: "Reports", href: "#" },
+  { name: "Performance", href: "/performance" },
+  { name: "Reports", href: "/reports" },
 ];
 
 export function AppHeader() {

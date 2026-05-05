@@ -18,10 +18,19 @@ import {
 } from "lucide-react";
 import type { PayrollModule, PayrollRecord } from "@/lib/payroll-data";
 import { payrollModules } from "@/lib/payroll-data";
+import {
+  employeePayrollSources,
+  formatINR,
+  getAuditEvents,
+  getFeeSummary,
+  getPayrollRunSummary,
+  getStudentLedgers,
+} from "@/lib/erp-store";
 
 export function PayrollModulePage({ module }: { module: PayrollModule }) {
   const storageKey = `schoolsphere-payroll-${module.slug}`;
-  const [localRecords, setLocalRecords] = useState<PayrollRecord[]>(() => readStoredRecords(module));
+  const [localRecords, setLocalRecords] = useState<PayrollRecord[]>(module.records);
+  const [storageLoaded, setStorageLoaded] = useState(false);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [status, setStatus] = useState("All");
@@ -40,8 +49,20 @@ export function PayrollModulePage({ module }: { module: PayrollModule }) {
   });
 
   useEffect(() => {
-    window.localStorage.setItem(storageKey, JSON.stringify(localRecords));
-  }, [localRecords, storageKey]);
+    const timer = window.setTimeout(() => {
+      const saved = window.localStorage.getItem(storageKey);
+      setLocalRecords(saved ? JSON.parse(saved) as PayrollRecord[] : module.records);
+      setStorageLoaded(true);
+    }, 0);
+
+    return () => window.clearTimeout(timer);
+  }, [module.records, storageKey]);
+
+  useEffect(() => {
+    if (storageLoaded) {
+      window.localStorage.setItem(storageKey, JSON.stringify(localRecords));
+    }
+  }, [localRecords, storageKey, storageLoaded]);
 
   const categories = ["All", ...Array.from(new Set(localRecords.map((record) => record.category)))];
   const statuses = ["All", ...Array.from(new Set(localRecords.map((record) => record.status)))];
@@ -392,20 +413,26 @@ function PayrollSpecialView({ module }: { module: PayrollModule }) {
 }
 
 function OverviewPreview() {
+  const payroll = getPayrollRunSummary();
+  const fees = getFeeSummary();
+
   return (
-    <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-      {[
-        ["Salary Prepared", "INR 18.6L", "92% approved"],
-        ["Fees Collected", "INR 42.4L", "78% this month"],
-        ["Pending Dues", "INR 8.9L", "64 follow-ups"],
-        ["Exceptions", "19", "Need review"],
-      ].map(([label, value, note]) => (
-        <div key={label} className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-          <p className="text-xs font-bold uppercase text-slate-500">{label}</p>
-          <p className="mt-2 text-2xl font-bold text-slate-950">{value}</p>
-          <p className="mt-1 text-sm text-slate-500">{note}</p>
-        </div>
-      ))}
+    <div className="mt-5 space-y-4">
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+        {[
+          ["Net Salary", formatINR(payroll.net), `${payroll.employees} employees`],
+          ["Fees Collected", formatINR(fees.collected), `${Math.round(fees.collected / fees.expected * 100)}% collected`],
+          ["Pending Dues", formatINR(fees.due), `${fees.overdueCount} overdue ledgers`],
+          ["Exceptions", String(payroll.exceptions), "bank/attendance review"],
+        ].map(([label, value, note]) => (
+          <div key={label} className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+            <p className="text-xs font-bold uppercase text-slate-500">{label}</p>
+            <p className="mt-2 text-2xl font-bold text-slate-950">{value}</p>
+            <p className="mt-1 text-sm text-slate-500">{note}</p>
+          </div>
+        ))}
+      </div>
+      <AuditTrail />
     </div>
   );
 }
@@ -428,9 +455,11 @@ function EmployeePayrollPreview({ module }: { module: PayrollModule }) {
 }
 
 function StudentFeePreview({ module }: { module: PayrollModule }) {
+  const firstLedger = getStudentLedgers()[0];
+
   return (
     <div className="mt-5 grid gap-4 lg:grid-cols-[300px_1fr]">
-      <CalculationCard title="Student Ledger" rows={[["Tuition", "INR 48,000"], ["Transport", "INR 12,000"], ["Discount", "INR 5,000"], ["Balance", "INR 18,000"]]} />
+      <CalculationCard title="Student Ledger" rows={[["Student", firstLedger.name], ["Plan", firstLedger.feePlan], ["Discount", formatINR(firstLedger.discount)], ["Balance", formatINR(firstLedger.balance)]]} />
       <div className="grid gap-3 md:grid-cols-2">
         {module.features.map((feature) => (
           <div key={feature} className="rounded-lg border border-slate-200 bg-slate-50 p-4">
@@ -444,17 +473,20 @@ function StudentFeePreview({ module }: { module: PayrollModule }) {
 }
 
 function PayrollRunPreview() {
+  const summary = getPayrollRunSummary();
   const [month, setMonth] = useState("May 2026");
   const [step, setStep] = useState(1);
   const [includeOvertime, setIncludeOvertime] = useState(true);
   const [includeLoans, setIncludeLoans] = useState(true);
   const [locked, setLocked] = useState(false);
 
-  const gross = 1860000;
-  const overtime = includeOvertime ? 84500 : 0;
-  const deductions = includeLoans ? 132800 : 86400;
-  const net = gross + overtime - deductions;
-  const exceptions = includeOvertime ? 7 : 11;
+  const totalOvertime = employeePayrollSources.reduce((sum, item) => sum + item.overtime, 0);
+  const totalLoans = employeePayrollSources.reduce((sum, item) => sum + item.loanDeduction, 0);
+  const gross = includeOvertime ? summary.gross : summary.gross - totalOvertime;
+  const overtime = includeOvertime ? totalOvertime : 0;
+  const deductions = includeLoans ? summary.deductions : summary.deductions - totalLoans;
+  const net = gross - deductions;
+  const exceptions = includeOvertime ? summary.exceptions : summary.exceptions + 2;
   const steps = ["Load Employees", "Fetch Attendance", "Review Exceptions", "Approve & Lock"];
 
   return (
@@ -499,7 +531,7 @@ function PayrollRunPreview() {
         <div className="rounded-lg border border-slate-200 bg-slate-50 p-5">
           <h3 className="text-sm font-bold text-slate-950">{month} Payroll Run</h3>
           <div className="mt-4 grid gap-3 md:grid-cols-2">
-            <CalcTile label="Employees loaded" value="123" />
+            <CalcTile label="Employees loaded" value={String(summary.employees)} />
             <CalcTile label="Attendance exceptions" value={String(exceptions)} />
             <CalcTile label="Approval status" value={locked ? "Locked" : step >= 4 ? "Ready to lock" : "In review"} />
             <CalcTile label="Payment batch" value={locked ? "Created" : "Draft"} />
@@ -585,18 +617,14 @@ function BankFilePreview() {
 }
 
 function InvoiceReceiptPreview() {
-  const students = [
-    { name: "Aarav Patel", plan: "Class 10-A annual", invoice: 36000, paid: 12000 },
-    { name: "Diya Sharma", plan: "Class 9-B scholarship", invoice: 28000, paid: 18000 },
-    { name: "Kabir Khan", plan: "Class 8-C transport", invoice: 42000, paid: 22000 },
-  ];
+  const students = getStudentLedgers();
   const [studentName, setStudentName] = useState(students[0].name);
   const [amount, setAmount] = useState("12000");
   const [mode, setMode] = useState("UPI");
   const [receipt, setReceipt] = useState("Draft");
   const student = students.find((item) => item.name === studentName) ?? students[0];
   const paidNow = Number.parseInt(amount, 10) || 0;
-  const balance = Math.max(student.invoice - student.paid - paidNow, 0);
+  const balance = Math.max(student.balance - paidNow, 0);
 
   return (
     <div className="mt-5 grid gap-4 lg:grid-cols-[1fr_320px]">
@@ -635,18 +663,13 @@ function InvoiceReceiptPreview() {
           </button>
         </div>
       </div>
-      <CalculationCard title="Receipt Preview" rows={[["Student", student.name], ["Plan", student.plan], ["Paid now", formatINR(paidNow)], ["Mode", mode], ["Receipt", receipt], ["Balance", formatINR(balance)]]} />
+      <CalculationCard title="Receipt Preview" rows={[["Student", student.name], ["Plan", student.feePlan], ["Paid now", formatINR(paidNow)], ["Mode", mode], ["Receipt", receipt], ["Balance", formatINR(balance)]]} />
     </div>
   );
 }
 
 function DuesPreview() {
-  const dues = [
-    { student: "Aarav Patel", className: "Class 10-A", bucket: "0-30 days", amount: 12000, parent: "Rohit Patel" },
-    { student: "Diya Sharma", className: "Class 9-B", bucket: "31-60 days", amount: 18000, parent: "Meena Sharma" },
-    { student: "Kabir Khan", className: "Class 8-C", bucket: "61-90 days", amount: 24000, parent: "Aamir Khan" },
-    { student: "Meera Iyer", className: "Class 11-A", bucket: "90+ days", amount: 36000, parent: "Lakshmi Iyer" },
-  ];
+  const dues = getStudentLedgers();
   const [bucket, setBucket] = useState("All");
   const [promiseDate, setPromiseDate] = useState("10 May 2026");
   const [reminded, setReminded] = useState<string[]>([]);
@@ -669,17 +692,17 @@ function DuesPreview() {
       </div>
       <div className="overflow-hidden rounded-lg border border-slate-200">
         {visible.map((item) => {
-          const isReminded = reminded.includes(item.student);
+          const isReminded = reminded.includes(item.name);
           return (
-            <div key={item.student} className="grid gap-3 border-b border-slate-200 bg-white p-4 last:border-b-0 lg:grid-cols-[1fr_150px_170px_180px] lg:items-center">
+            <div key={item.name} className="grid gap-3 border-b border-slate-200 bg-white p-4 last:border-b-0 lg:grid-cols-[1fr_150px_170px_180px] lg:items-center">
               <div>
-                <p className="font-bold text-slate-950">{item.student}</p>
-                <p className="text-sm text-slate-500">{item.className} / Parent: {item.parent}</p>
+                <p className="font-bold text-slate-950">{item.name}</p>
+                <p className="text-sm text-slate-500">{item.classSection} / Parent: {item.parent}</p>
               </div>
               <StatusPill status={item.bucket} />
-              <p className="font-bold text-slate-950">{formatINR(item.amount)}</p>
+              <p className="font-bold text-slate-950">{formatINR(item.balance)}</p>
               <button
-                onClick={() => setReminded((current) => current.includes(item.student) ? current : [...current, item.student])}
+                onClick={() => setReminded((current) => current.includes(item.name) ? current : [...current, item.name])}
                 className="h-10 rounded-lg bg-amber-50 px-3 text-sm font-bold text-amber-800"
               >
                 {isReminded ? `Promise: ${promiseDate}` : "Send Reminder"}
@@ -702,6 +725,22 @@ function ReportsPreview() {
           <p className="mt-1 text-xs text-slate-500">PDF, Excel, print, and audit-ready.</p>
         </button>
       ))}
+    </div>
+  );
+}
+
+function AuditTrail() {
+  return (
+    <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+      <p className="text-sm font-bold text-slate-950">Audit Trail</p>
+      <div className="mt-3 grid gap-2 md:grid-cols-2">
+        {getAuditEvents().map(([date, owner, action]) => (
+          <div key={`${date}-${owner}-${action}`} className="rounded-lg border border-slate-200 bg-white p-3">
+            <p className="text-xs font-bold uppercase text-slate-500">{date} / {owner}</p>
+            <p className="mt-1 text-sm font-semibold text-slate-700">{action}</p>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -776,20 +815,7 @@ function StatusPill({ status }: { status: string }) {
   return <span className={`inline-flex rounded-lg border px-2.5 py-1 text-xs font-bold ${tone}`}>{status}</span>;
 }
 
-function formatINR(value: number) {
-  return `INR ${value.toLocaleString("en-IN")}`;
-}
-
 function csvCell(value: string) {
   const escaped = value.replaceAll('"', '""');
   return `"${escaped}"`;
-}
-
-function readStoredRecords(module: PayrollModule) {
-  if (typeof window === "undefined") {
-    return module.records;
-  }
-
-  const saved = window.localStorage.getItem(`schoolsphere-payroll-${module.slug}`);
-  return saved ? JSON.parse(saved) as PayrollRecord[] : module.records;
 }

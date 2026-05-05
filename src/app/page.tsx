@@ -72,7 +72,7 @@ const modules = [
   },
   {
     name: "Student Performance",
-    href: "#",
+    href: "/performance/student-overview",
     metric: "86.4",
     label: "average score",
     icon: BookOpenCheck,
@@ -83,7 +83,7 @@ const modules = [
   },
   {
     name: "Staff & Teacher Performance",
-    href: "#",
+    href: "/performance/teacher-overview",
     metric: "4.6",
     label: "review rating",
     icon: TrendingUp,
@@ -110,7 +110,7 @@ const quickActions = [
   ["New Admission", "/students/admission-registration/manage", Plus],
   ["Mark Attendance", "/teachers/core/attendance/mark", ClipboardCheck],
   ["Payroll Review", "/payroll", WalletCards],
-  ["Generate Report", "#", TrendingUp],
+  ["Generate Report", "/reports", TrendingUp],
 ];
 
 export default function Home() {

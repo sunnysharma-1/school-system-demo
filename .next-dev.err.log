@@ -85,3 +85,174 @@
   digest: '2059060394'
 }
 ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[browser] Uncaught Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+      <RedirectBoundary>
+        <RedirectErrorBoundary router={{...}}>
+          <InnerLayoutRouter url="/performan..." tree={[...]} params={{slug:"less..."}} cacheNode={{rsc:{...}, ...}} ...>
+            <SegmentViewNode type="page" pagePath="performanc...">
+              <SegmentTrieNode>
+              <PerformanceModuleRoute>
+                <PerformanceModulePage module={{slug:"less...", ...}}>
+                  <main className="min-h-scre...">
+                    <div className="mx-auto ma...">
+                      <section className="grid gap-4...">
+                        <div>
+                        <div className="grid gap-4...">
+                          <Metric label="Records" value="4" note="module rows" tone="bg-slate-9...">
+                            <article className="rounded-lg...">
+                              <div>
+                              <p>
+                              <p className="mt-3 text-3xl font-bold text-slate-950">
++                               4
+-                               6
+                              ...
+                          ...
+                      ...
+            ...
+          ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at p (<anonymous>)
+    at Metric (src/components/performance-module-page.tsx:460:7)
+    at PerformanceModulePage (src/components/performance-module-page.tsx:169:13)
+    at PerformanceModuleRoute (src\app\performance\[slug]\page.tsx:20:10)
+  458 |       </div>
+  459 |       <p className="text-sm font-semibold text-slate-500">{label}</p>
+> 460 |       <p className="mt-3 text-3xl font-bold text-slate-950">{value}</p>
+      |       ^
+  461 |       <p className="mt-1 text-sm font-semibold text-slate-600">{note}</p>
+  462 |     </article>
+  463 |   );
+[browser] Uncaught Error: ./src/components/payroll-module-page.tsx:800:10
+the name `formatINR` is defined multiple times
+  798 | }
+  799 |
+> 800 | function formatINR(value: number) {
+      |          ^^^^^^^^^
+  801 |   return `INR ${value.toLocaleString("en-IN")}`;
+  802 | }
+  803 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/payroll-module-page.tsx
+    ./src/app/payroll/[slug]/page.tsx
+
+
+    at <unknown> (Error: ./src/components/payroll-module-page.tsx:800:10)
+    at <unknown> (Error: (./src/components/payroll-module-page.tsx:800:10)
+[browser] Uncaught Error: ./src/components/payroll-module-page.tsx:806:10
+the name `formatINR` is defined multiple times
+  804 | }
+  805 |
+> 806 | function formatINR(value: number) {
+      |          ^^^^^^^^^
+  807 |   return `INR ${value.toLocaleString("en-IN")}`;
+  808 | }
+  809 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/payroll-module-page.tsx
+    ./src/app/payroll/[slug]/page.tsx
+
+
+    at <unknown> (Error: ./src/components/payroll-module-page.tsx:806:10)
+    at <unknown> (Error: (./src/components/payroll-module-page.tsx:806:10)
+[browser] Uncaught Error: ./src/components/payroll-module-page.tsx:808:10
+the name `formatINR` is defined multiple times
+  806 | }
+  807 |
+> 808 | function formatINR(value: number) {
+      |          ^^^^^^^^^
+  809 |   return `INR ${value.toLocaleString("en-IN")}`;
+  810 | }
+  811 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/payroll-module-page.tsx
+    ./src/app/payroll/[slug]/page.tsx
+
+
+    at <unknown> (Error: ./src/components/payroll-module-page.tsx:808:10)
+    at <unknown> (Error: (./src/components/payroll-module-page.tsx:808:10)
+[browser] Uncaught Error: ./src/components/payroll-module-page.tsx:811:10
+the name `formatINR` is defined multiple times
+  809 | }
+  810 |
+> 811 | function formatINR(value: number) {
+      |          ^^^^^^^^^
+  812 |   return `INR ${value.toLocaleString("en-IN")}`;
+  813 | }
+  814 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/payroll-module-page.tsx
+    ./src/app/payroll/[slug]/page.tsx
+
+
+    at <unknown> (Error: ./src/components/payroll-module-page.tsx:811:10)
+    at <unknown> (Error: (./src/components/payroll-module-page.tsx:811:10)
+[browser] Uncaught Error: ./src/components/payroll-module-page.tsx:807:10
+the name `formatINR` is defined multiple times
+  805 | }
+  806 |
+> 807 | function formatINR(value: number) {
+      |          ^^^^^^^^^
+  808 |   return `INR ${value.toLocaleString("en-IN")}`;
+  809 | }
+  810 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/payroll-module-page.tsx
+    ./src/app/payroll/[slug]/page.tsx
+
+
+    at <unknown> (Error: ./src/components/payroll-module-page.tsx:807:10)
+    at <unknown> (Error: (./src/components/payroll-module-page.tsx:807:10)
+[browser] Uncaught Error: ./src/components/payroll-module-page.tsx:802:10
+the name `formatINR` is defined multiple times
+  800 | }
+  801 |
+> 802 | function formatINR(value: number) {
+      |          ^^^^^^^^^
+  803 |   return `INR ${value.toLocaleString("en-IN")}`;
+  804 | }
+  805 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/payroll-module-page.tsx
+    ./src/app/payroll/[slug]/page.tsx
+
+
+    at <unknown> (Error: ./src/components/payroll-module-page.tsx:802:10)
+    at <unknown> (Error: (./src/components/payroll-module-page.tsx:802:10)
